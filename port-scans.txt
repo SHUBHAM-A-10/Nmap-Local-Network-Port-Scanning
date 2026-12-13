@@ -1,0 +1,110 @@
+# Nmap TCP Port Scanning Report
+
+## 1. Scan Information
+
+- Tool: Nmap 7.993
+- Operating System: Windows 11
+- Target IP Address: 10.126.225.202
+- Scan Type: TCP SYN Scan
+- Scan Command: nmap -sS 10.126.225.202
+- Scan Duration: 2.53 seconds
+
+## 2. Scan Objective
+
+To identify open, closed, and filtered TCP ports on the local Windows laptop and analyze the network services associated with the discovered open ports.
+
+## 3. Command Executed
+
+```cmd
+nmap -sS 10.126.225.202
+```
+
+## 4. Port Scanning Results
+
+Host Status: UP
+
+### Open Ports
+
+| Port | State | Service |
+|---|---|---|
+| 135/tcp | Open | MSRPC |
+| 139/tcp | Open | NetBIOS-SSN |
+| 445/tcp | Open | Microsoft-DS (SMB) |
+| 7070/tcp | Open | RealServer |
+| 8000/tcp | Open | HTTP-alt |
+| 8089/tcp | Open | Unknown |
+
+### Filtered Ports
+
+| Port | State | Service |
+|---|---|---|
+| 25/tcp | Filtered | SMTP |
+| 110/tcp | Filtered | POP3 |
+| 119/tcp | Filtered | NNTP |
+| 143/tcp | Filtered | IMAP |
+| 465/tcp | Filtered | SMTPS |
+| 548/tcp | Filtered | AFP |
+| 563/tcp | Filtered | SNEWS |
+| 587/tcp | Filtered | Submission |
+| 800/tcp | Filtered | MDBS-Daemon |
+| 903/tcp | Filtered | ISS-Console-Mgr |
+| 993/tcp | Filtered | IMAPS |
+| 995/tcp | Filtered | POP3S |
+| 1122/tcp | Filtered | Availant-Mgr |
+| 1433/tcp | Filtered | MS-SQL-S |
+
+## 5. Scan Summary
+
+| Scan Result | Count |
+|---|---:|
+| Total TCP Ports Scanned | 1,000 |
+| Open Ports | 6 |
+| Closed Ports | 980 |
+| Filtered Ports | 14 |
+| Target Hosts Up | 1 |
+
+## 6. Security Analysis
+
+### Port 135 – MSRPC
+Used by Windows for Remote Procedure Call communication. Unnecessary access should be restricted.
+
+### Port 139 – NetBIOS-SSN
+Supports legacy Windows networking and session services. Review whether NetBIOS is required.
+
+### Port 445 – Microsoft-DS (SMB)
+Used for Windows file sharing. Restrict access to trusted networks and ensure secure SMB configurations.
+
+### Port 7070 – RealServer
+Nmap identifies this port with the RealServer service name. Investigate the actual application listening on this port.
+
+### Port 8000 – HTTP-alt
+Commonly used by alternative HTTP services and development servers. Verify the application and its security configuration.
+
+### Port 8089 – Unknown
+The service was not identified by Nmap. Investigate the process listening on this port.
+
+## 7. Understanding Port States
+
+- **Open:** An application is accepting connections on the port.
+- **Closed:** The port is reachable, but no application is listening.
+- **Filtered:** Nmap cannot determine whether the port is open because packet filtering or network controls prevent a clear response.
+
+## 8. Security Recommendations
+
+1. Review all open ports and identify their associated applications.
+2. Keep Windows Firewall enabled.
+3. Restrict SMB access to trusted systems.
+4. Disable unnecessary network services.
+5. Investigate unknown services running on port 8089.
+6. Regularly update Windows and installed applications.
+7. Restrict access to services that are not required.
+
+## 9. Conclusion
+
+The TCP SYN scan successfully identified six open TCP ports, fourteen filtered ports, and 980 closed ports among the 1,000 ports scanned on the local Windows laptop.
+
+The exercise provided practical knowledge of Nmap port scanning, TCP port states, network service identification, and basic security risk analysis.
+
+**Project:** Local Network Port Scanning Using Nmap  
+**Prepared by:** Shubham Awati  
+**Cybersecurity Internship – Task 1**
