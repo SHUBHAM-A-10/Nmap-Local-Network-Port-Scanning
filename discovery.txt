@@ -1,0 +1,51 @@
+Nmap Network Discovery Report
+=============================
+
+Scan Date: 2026-12-13
+Tool: Nmap 7.993
+Scan Type: Host Discovery (Ping Scan)
+
+1. Network Information
+---------------------
+Local IPv4 Address: 10.126.225.202
+Subnet Mask: 255.255.255.0
+Network Range: 10.126.225.0/24
+Default Gateway: 10.126.225.71
+
+2. Command Executed
+-------------------
+nmap -sn 10.126.225.71/24
+
+3. Scan Results
+---------------
+Nmap scan report for 10.126.225.71
+Host is up.
+MAC Address: 22:55:2D:05:BC:03 (Unknown)
+
+Nmap scan report for 10.126.225.202
+Host is up.
+
+4. Summary
+----------
+Total IP Addresses Scanned: 256
+Hosts Up: 2
+Hosts Down or Not Detected: 254
+Scan Duration: 13.16 seconds
+
+5. Discovered Hosts
+-------------------
+IP Address       Status       Description
+10.126.225.71    Host Up      Default Gateway
+10.126.225.202   Host Up      My Windows Laptop
+
+6. Conclusion
+------------
+The Nmap host discovery scan successfully identified two
+reachable hosts within the 10.126.225.0/24 network.
+
+The discovered hosts were the default gateway (10.126.225.71)
+and the local Windows laptop (10.126.225.202).
+
+This scan provided basic information about reachable devices
+and established the foundation for further authorized
+network port scanning and security analysis.
