@@ -1,0 +1,290 @@
+# PROJECT REPORT
+## Local Network Port Scanning Using Nmap
+
+**Name:** Shubham Awati  
+**Operating System:** Microsoft Windows 10/11  
+**Tool Used:** Nmap  
+**Network Type:** Wi-Fi (Mobile/Shared Network)  
+**Project:** Cybersecurity Internship – Task 1
+
+---
+
+## 1. Introduction
+
+Network port scanning is a fundamental activity in cybersecurity used to identify active devices, discover open ports, and determine the services running on network systems. It helps security professionals understand the network attack surface and identify potential security vulnerabilities.
+
+In this project, Nmap (Network Mapper) was used to perform local network discovery and TCP port scanning. The Windows Command Prompt was used to retrieve network configuration details using the `ipconfig` command. The identified IPv4 address and subnet mask were used to determine the local network range.
+
+The project focused on identifying reachable hosts, analyzing open TCP ports, understanding associated services, and evaluating basic network security risks.
+
+## 2. Objectives
+
+The primary objectives of this project were:
+
+- To understand IP addressing and subnetting.
+- To identify active devices within a local network.
+- To perform host discovery using Nmap.
+- To conduct TCP SYN port scanning.
+- To identify open TCP ports and their associated services.
+- To understand potential security risks associated with exposed ports.
+- To save and document scanning results.
+- To develop practical knowledge of network reconnaissance.
+
+## 3. Tools and Technologies Used
+
+| Tool / Technology | Purpose |
+|---|---|
+| Nmap | Network discovery and port scanning |
+| Windows Command Prompt | Executing network commands |
+| Windows Operating System | Scanning environment |
+| `ipconfig` | Identifying IP configuration |
+| TCP/IP | Network communication protocol suite |
+
+## 4. Network Configuration
+
+The `ipconfig` command was executed in Windows Command Prompt to obtain the system's network configuration.
+
+### Wi-Fi Adapter Configuration
+
+| Parameter | Value |
+|---|---|
+| Network Interface | Wi-Fi |
+| IPv4 Address | 10.126.225.202 |
+| Subnet Mask | 255.255.255.0 |
+| Default Gateway | 10.126.225.71 |
+| IPv6 Address | 2409:40f2:4d:9f2f:92d4:af0d:27b1:95f1 |
+| Temporary IPv6 Address | 2409:40f2:4d:9f2f:a068:3349:332b:b5ba |
+| Link-Local IPv6 Address | fe80::8894:6b73:13af:316a |
+| Network Range | 10.126.225.0/24 |
+
+### Subnet Analysis
+
+Based on the IPv4 address `10.126.225.202` and subnet mask `255.255.255.0`, the network address was calculated as:
+
+**Network Address:** 10.126.225.0
+
+**Broadcast Address:** 10.126.225.255
+
+**Usable Host Range:** 10.126.225.1 – 10.126.225.254
+
+**Total Usable Host Addresses:** 254
+
+The default gateway `10.126.225.71` represents the router or network gateway used for communication outside the local subnet.
+
+Note: The Ethernet 2 adapter with IP address `192.168.56.1` appears to be a separate virtual or host-only network interface. The Wi-Fi adapter was selected for the primary network analysis.
+
+## 5. Project Implementation
+
+### Step 1: Identify Network Configuration
+
+**Command:**
+
+```cmd
+ipconfig
+```
+
+**Purpose:**
+
+To retrieve the system's IPv4 address, subnet mask, default gateway, and network interface details.
+
+**Result:**
+
+The active Wi-Fi adapter was identified with the IPv4 address `10.126.225.202`.
+
+The corresponding local subnet was determined to be `10.126.225.0/24`.
+
+### Step 2: Local Network Host Discovery
+
+**Command:**
+
+```cmd
+nmap -sn 10.126.225.0/24
+```
+
+**Purpose:**
+
+To discover reachable hosts within the local network without performing a port scan.
+
+**Expected Result:**
+
+Nmap identifies hosts that respond to its discovery probes. The actual number of reachable devices depends on network conditions, firewall settings, and hotspot isolation.
+
+### Step 3: Save Network Discovery Results
+
+**Command:**
+
+```cmd
+nmap -sn 10.126.225.0/24 -oN discovery.txt
+```
+
+**Purpose:**
+
+To save the network discovery results in a text file named `discovery.txt`.
+
+This file can be used for documentation and further analysis.
+
+### Step 4: TCP SYN Port Scan
+
+**Command:**
+
+```cmd
+nmap -sS 10.126.225.202
+```
+
+**Purpose:**
+
+To scan the TCP ports of the user's own Windows laptop using a TCP SYN scan.
+
+The `-sS` option performs a SYN scan, which sends TCP SYN packets and analyzes the responses to determine whether ports are open, closed, or filtered.
+
+### Step 5: Save Port Scanning Results
+
+**Command:**
+
+```cmd
+nmap -sS 10.126.225.202 -oN port-scan.txt
+```
+
+**Purpose:**
+
+To save the port scanning output in a text file named `port-scan.txt`.
+
+This helps maintain a record of the scan results for reporting and analysis.
+
+## 6. Port Scanning Results
+
+The following table represents the port scanning results from the earlier scan output provided for this project. These results should be confirmed against the actual scan performed on the current IP address `10.126.225.202`.
+
+| Port | State | Service |
+|---|---|---|
+| 135 | Open | MSRPC |
+| 139 | Open | NetBIOS-SSN |
+| 445 | Open | Microsoft-DS / SMB |
+| 2869 | Open | ICSLAP |
+| 3306 | Open | MySQL |
+| 5432 | Open | PostgreSQL |
+| 8000 | Open | HTTP-alt |
+| 8089 | Open | Unknown |
+
+Nmap also reported 992 closed TCP ports among the default 1,000 commonly scanned TCP ports.
+
+**Important:** The above ports are based on the previously supplied sample results. A fresh scan is required to verify that the same ports are open on the current network and laptop IP address.
+
+## 7. Security Analysis
+
+### Port 135 – MSRPC
+
+Microsoft Remote Procedure Call is used by Windows systems for communication between processes and network services.
+
+**Security Risk:** Unrestricted access may expose Windows RPC services to unauthorized communication.
+
+**Recommendation:** Restrict access through Windows Firewall and allow communication only from trusted systems.
+
+### Port 139 – NetBIOS-SSN
+
+This port is associated with NetBIOS Session Service, which supports legacy Windows networking and file-sharing functionality.
+
+**Security Risk:** Exposure may reveal network resources or support unauthorized access attempts.
+
+**Recommendation:** Disable NetBIOS over TCP/IP if it is not required.
+
+### Port 445 – Microsoft-DS / SMB
+
+Port 445 is commonly used by Server Message Block (SMB) for Windows file sharing and network resource access.
+
+**Security Risk:** Improperly configured SMB services can expose shared files and increase the risk of unauthorized access.
+
+**Recommendation:** Disable unnecessary SMB services, restrict inbound connections, and ensure SMB security settings are properly configured.
+
+### Port 2869 – ICSLAP
+
+Nmap commonly associates this port with Internet Connection Sharing and related Windows networking services.
+
+**Security Risk:** Unnecessary network service exposure may increase the system's attack surface.
+
+**Recommendation:** Identify the application or Windows service listening on this port and disable it if it is not required.
+
+### Port 3306 – MySQL
+
+Port 3306 is commonly used by MySQL database services.
+
+**Security Risk:** An exposed database service may be targeted for unauthorized access, brute-force attempts, or data theft.
+
+**Recommendation:** Restrict database connections to trusted hosts and enforce strong authentication.
+
+### Port 5432 – PostgreSQL
+
+Port 5432 is the default TCP port used by PostgreSQL database servers.
+
+**Security Risk:** Improper access controls may expose sensitive database information.
+
+**Recommendation:** Configure appropriate authentication, restrict network access, and review database permissions.
+
+### Port 8000 – HTTP-alt
+
+Port 8000 is frequently used by web servers, development applications, and alternative HTTP services.
+
+**Security Risk:** Development servers or web applications may expose sensitive information if improperly configured.
+
+**Recommendation:** Identify the running application and ensure that it is securely configured.
+
+### Port 8089 – Unknown
+
+Nmap did not identify the exact service associated with this port in the supplied results.
+
+**Security Risk:** Unknown services should be investigated because they may represent unnecessary or unauthorized applications.
+
+**Recommendation:** Identify the associated process and verify whether the service is legitimate.
+
+## 8. Security Recommendations
+
+Based on the project analysis, the following security measures are recommended:
+
+1. Keep Windows Defender Firewall enabled.
+2. Review all open TCP ports regularly.
+3. Disable unnecessary services and applications.
+4. Restrict database services to authorized systems.
+5. Use strong passwords and secure authentication mechanisms.
+6. Keep the Windows operating system and applications updated.
+7. Investigate unknown or unexpected listening ports.
+8. Apply least-privilege principles to network services.
+9. Avoid exposing SMB and database services to untrusted networks.
+10. Perform periodic authorized network security assessments.
+
+## 9. Project Limitations
+
+- The default Nmap scan checks 1,000 commonly used TCP ports rather than all 65,535 TCP ports.
+- The scan results depend on firewall configurations and network accessibility.
+- Service identification based on port numbers may not always accurately identify the actual application.
+- Mobile hotspot or shared network isolation may prevent discovery of other connected devices.
+- The scan represents the network conditions at the time of execution.
+- The port results supplied earlier must be revalidated against the current laptop IP address.
+
+## 10. Conclusion
+
+The project demonstrated the practical application of Nmap for local network reconnaissance and TCP port scanning.
+
+The network configuration was obtained using the Windows `ipconfig` command. Based on the Wi-Fi IPv4 address `10.126.225.202` and subnet mask `255.255.255.0`, the local network range was identified as `10.126.225.0/24`.
+
+The project provided hands-on experience with network discovery, TCP SYN scanning, port identification, service analysis, and basic network security assessment.
+
+Through this exercise, I gained a better understanding of how exposed network services can increase the attack surface of a system and how security professionals use scanning tools to identify and investigate potential risks.
+
+## 11. Learning Outcomes
+
+- Gained practical knowledge of IPv4 addressing and subnetting.
+- Learned how to identify network configuration using `ipconfig`.
+- Understood local network host discovery using Nmap.
+- Learned the working principle of TCP SYN scanning.
+- Identified common TCP ports and their associated services.
+- Understood the difference between open, closed, and filtered ports.
+- Developed knowledge of basic network security risks.
+- Gained experience in documenting cybersecurity assessment results.
+- Understood the importance of firewall configuration and service hardening.
+
+---
+
+**Project Status:** Network configuration updated. Port scan results require verification on the current Wi-Fi IP address.
+
+**Prepared by:** Shubham Awati  
+**Cybersecurity Internship – Task 1**
