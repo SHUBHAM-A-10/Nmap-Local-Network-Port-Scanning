@@ -1,0 +1,66 @@
+# Network Configuration Findings
+
+## 1. Overview
+
+The Windows `ipconfig` command was executed to analyze the system's network configuration and identify active network interfaces, IPv4 addressing, subnet mask, and default gateway.
+
+## 2. Findings
+
+### Wi-Fi Network Interface
+
+| Parameter | Finding |
+|---|---|
+| Interface | Wireless LAN Adapter Wi-Fi |
+| IPv4 Address | 10.126.225.202 |
+| Subnet Mask | 255.255.255.0 |
+| Default Gateway | 10.126.225.71 |
+| Network Address | 10.126.225.0 |
+| CIDR Notation | /24 |
+| Broadcast Address | 10.126.225.255 |
+| Usable Host Range | 10.126.225.1 – 10.126.225.254 |
+
+### Ethernet 2 Interface
+
+| Parameter | Finding |
+|---|---|
+| IPv4 Address | 192.168.56.1 |
+| Subnet Mask | 255.255.255.0 |
+| Link-Local IPv6 | fe80::42d7:59cc:be0c:5163%18 |
+| Default Gateway | Not configured |
+
+### Ethernet Interface
+
+The Ethernet adapter was found to be disconnected during the assessment.
+
+### IPv6 Configuration
+
+The Wi-Fi adapter was configured with the following IPv6 addresses:
+
+- IPv6 Address: 2409:40f2:4d:9f2f:92d4:af0d:27b1:95f1
+- Temporary IPv6 Address: 2409:40f2:4d:9f2f:a068:3349:332b:b5ba
+- Link-Local IPv6 Address: fe80::8894:6b73:13af:316a%15
+
+## 3. Network Analysis
+
+The Wi-Fi interface was identified as the primary network interface for the assessment.
+
+The IPv4 address `10.126.225.202` belongs to the private IP address range and uses a `/24` subnet.
+
+The default gateway `10.126.225.71` provides routing for the local network.
+
+The Ethernet 2 interface uses the separate `192.168.56.0/24` network, which may be associated with a virtual or host-only networking environment.
+
+## 4. Security Findings
+
+- The system is connected to a network through Wi-Fi.
+- The default gateway is configured and reachable, as verified by the Nmap discovery scan.
+- A separate Ethernet 2 network interface is configured.
+- The physical Ethernet adapter is disconnected.
+- Network discovery identified two reachable hosts in the Wi-Fi subnet.
+- Further port scanning is required to assess exposed services and potential security risks.
+
+## 5. Conclusion
+
+The network configuration analysis successfully identified the system's primary IPv4 address, subnet mask, default gateway, and additional network interfaces.
+
+This information provided the foundation for performing Nmap host discovery and TCP port scanning as part of the cybersecurity network reconnaissance project.
